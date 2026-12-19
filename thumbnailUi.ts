@@ -9,7 +9,7 @@ export const removeProgressBar = () => {
 };
 
 export const removeNowPlayingTag = () => {
-  const existingTag = document.querySelectorAll("div#kb2-now-playing-tag");
+  const existingTag = document.querySelectorAll("span#kb2-now-playing-tag");
   existingTag.forEach((tag) => {
     tag.remove();
   });
@@ -23,16 +23,19 @@ export const addNowPlayingTag = (currentSettings: boolean): void => {
       "",
   );
 
-  const nowPlayingTag = document.createElement("div");
+  const thumbnailEl = document.querySelector(
+    `section > div > div > a.group[href$=${`'/videos/${currentId}'`}]`,
+  );
+
+  if (thumbnailEl?.querySelector("span#kb2-now-playing-tag")) return;
+
+  const nowPlayingTag = document.createElement("span");
 
   // Adds 'now playing' tag
   nowPlayingTag.setAttribute("id", "kb2-now-playing-tag");
   nowPlayingTag.className =
     "tv:text-xs absolute z-controls rounded bg-glass-bg-default state-layer px-1 text-sm font-semibold top-1.5 right-1.5";
   nowPlayingTag.textContent = i18n.t("nowPlaying");
-  const thumbnailEl = document.querySelector(
-    `section > div > div > a.group[href$=${`'/videos/${currentId}'`}]`,
-  );
 
   if (!thumbnailEl) return;
 
@@ -52,6 +55,7 @@ export const addProgressBar = (
   const thumbnailNode = document.querySelectorAll<HTMLAnchorElement>(
     `section > div > div > a.group[href^=${hrefSelector}]`,
   );
+
   console.log("✔️ thumbnailNode ==>", thumbnailNode);
 
   const maincolor = "#8af648";
@@ -59,6 +63,8 @@ export const addProgressBar = (
   if (!fullData) return;
 
   thumbnailNode.forEach((thumbnailEl) => {
+    if (thumbnailEl.querySelector("span#kb2-progress-bar")) return;
+
     const id = getVideoId(thumbnailEl.href);
     if (!id) return;
 

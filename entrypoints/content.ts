@@ -203,7 +203,7 @@ export default defineContentScript({
 
           if (!videoId) return true;
 
-          const isTagRendered = checkElement("div", "#kb2-now-playing-tag");
+          const isTagRendered = checkElement("div", "span#kb2-now-playing-tag");
 
           if (!isTagRendered) {
             addNowPlayingTag(currentSettings.showNowPlayingTag);

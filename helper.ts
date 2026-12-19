@@ -66,6 +66,16 @@ export const until = (fn: () => boolean | undefined, delay = 300) => {
   }, delay);
 };
 
+export const clickElement = (element: Element) => {
+  element.dispatchEvent(
+    new MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+      view: window,
+    }),
+  );
+};
+
 export const getVideoId = (url: string | undefined): string | null => {
   if (!url) return null;
   const urlList = url.split("/");

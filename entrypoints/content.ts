@@ -76,6 +76,14 @@ const closeChat = (settings: boolean) => {
 
     chatCloseBtn.click();
     isChatClosed = true;
+
+    const chatExpandBtn = document.querySelector<HTMLButtonElement>(
+      "button#chat-expand-button",
+    );
+
+    if (chatExpandBtn) {
+      chatExpandBtn.blur();
+    }
   });
 };
 
@@ -175,6 +183,7 @@ export default defineContentScript({
 
         until(() => {
           if (document.readyState !== "complete") return;
+
           if (firstRun) {
             closeChat(currentSettings.autoCloseChat);
             closeSidebar(currentSettings.autoCloseSidebar);
